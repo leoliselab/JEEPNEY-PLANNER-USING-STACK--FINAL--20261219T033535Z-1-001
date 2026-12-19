@@ -4,6 +4,11 @@
     pip install -r requirements.txt
     python app.py          # http://localhost:5000
 
+## Add a browser tab logo
+Put a square JPG image named `favicon.jpg` in the `static` folder. It will be
+shown as the browser tab icon on every page. For example:
+`static/favicon.jpg`.
+
 ## Test
     python -m unittest test_core
 
