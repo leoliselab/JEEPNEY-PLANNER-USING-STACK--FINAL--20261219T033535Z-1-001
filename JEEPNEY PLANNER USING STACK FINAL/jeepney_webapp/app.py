@@ -1,6 +1,6 @@
 import os
 
-from flask import Flask, render_template, request, redirect, url_for, session
+from flask import Flask, render_template, request, redirect, url_for, session, flash
 from api import api
 
 app = Flask(__name__)
@@ -17,20 +17,29 @@ def login():
 
 @app.route("/login", methods=["POST"])
 def authenticate():
-    username = request.form.get("username")
-    password = request.form.get("password")
-    role = request.form.get("role")
+    username = request.form.get("username", "").strip()
+    password = request.form.get("password", "")
+    role = request.form.get("role", "")
 
-    if username and password and role:
-        session["username"] = username
-        session["role"] = role
+    if not username:
+        flash("Please enter your username.", "danger")
+        return redirect(url_for("login"))
 
-        if role == "driver":
-            return redirect(url_for("driver"))
+    if not password:
+        flash("Please enter your password.", "danger")
+        return redirect(url_for("login"))
 
-        return redirect(url_for("passenger"))
+    if role not in ["driver", "passenger"]:
+        flash("Please select a valid account type.", "danger")
+        return redirect(url_for("login"))
 
-    return redirect(url_for("login"))
+    session["username"] = username
+    session["role"] = role
+
+    if role == "driver":
+        return redirect(url_for("driver"))
+
+    return redirect(url_for("passenger"))
 
 
 @app.route("/driver")
