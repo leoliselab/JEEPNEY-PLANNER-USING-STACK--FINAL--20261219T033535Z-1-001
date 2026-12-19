@@ -1,0 +1,187 @@
+{% extends "base.html" %}
+{% block title %}Passenger Dashboard - JeepneyPlanner{% endblock %}
+
+{% block content %}
+<div class="passenger-page">
+
+    <!-- HEADER -->
+    <header class="passenger-header">
+        <a href="{{ url_for('passenger') }}" class="passenger-brand">
+            <span class="passenger-brand-mark">JP</span>
+            <span>
+                <strong>JEEPNEYPLANNER</strong>
+                <small>STACK-BASED LOADING SYSTEM</small>
+            </span>
+        </a>
+
+        <div class="passenger-header-right">
+            <div class="passenger-account">
+                <span class="account-indicator"></span>
+                <span>{{ username }}</span>
+            </div>
+            <a href="{{ url_for('logout') }}" class="passenger-logout">LOG OUT</a>
+        </div>
+    </header>
+
+    <!-- MAIN CONTENT -->
+    <main class="passenger-container">
+
+        <!-- WELCOME -->
+        <section class="passenger-welcome">
+            <div>
+                <span class="passenger-eyebrow">PASSENGER PORTAL</span>
+                <h1>Plan your <span>journey.</span></h1>
+                <p>Enter your destination stop to request a seat on the jeepney.</p>
+            </div>
+
+            <div class="trip-status-pill">
+                <span></span>
+                WAITING FOR REQUEST
+            </div>
+        </section>
+
+        <!-- ROUTE OVERVIEW -->
+        <section class="passenger-route-panel">
+            <div class="passenger-section-heading">
+                <div>
+                    <span class="passenger-section-label">FIXED JEEPNEY ROUTE</span>
+                    <h2>Route overview</h2>
+                </div>
+                <span class="passenger-route-tag" id="routeTag">STOPS 01–08</span>
+            </div>
+
+            <div class="passenger-route-stops" id="routeStopsBox">
+                {% for stop in range(1, 9) %}
+                    <div class="passenger-route-stop">
+                        <span class="passenger-stop-number">
+                            {{ '%02d'|format(stop) }}
+                        </span>
+                        <span>STOP {{ stop }}</span>
+                    </div>
+
+                    {% if stop != 8 %}
+                        <span class="passenger-route-line"></span>
+                    {% endif %}
+                {% endfor %}
+            </div>
+
+            <p class="passenger-route-note">
+                Choose the stop where you will get off.
+                A smaller stop number means an earlier drop-off.
+            </p>
+        </section>
+
+        <!-- DASHBOARD GRID -->
+        <div class="passenger-dashboard-grid">
+
+            <!-- SEAT REQUEST -->
+            <section class="passenger-request-panel">
+                <div class="passenger-section-heading">
+                    <div>
+                        <span class="passenger-section-label">NEW SEAT REQUEST</span>
+                        <h2>Request a seat</h2>
+                    </div>
+                    <span class="passenger-step-number">01</span>
+                </div>
+
+                <form id="passengerRequestForm" class="passenger-request-form">
+
+                    <div class="passenger-field">
+                        <label for="passengerName">PASSENGER NAME</label>
+                        <input
+                            type="text"
+                            id="passengerName"
+                            name="passengerName"
+                            value="{{ username }}"
+                            placeholder="Enter your name"
+                            maxlength="40"
+                            required
+                        >
+                    </div>
+
+                    <div class="passenger-field">
+                        <label for="passengerStop">DROP-OFF STOP</label>
+                        <select id="passengerStop" name="passengerStop" required>
+                            <option value="" disabled selected>
+                                Select your destination
+                            </option>
+
+                            {% for stop in range(1, 9) %}
+                                <option value="{{ stop }}">
+                                    Stop {{ '%02d'|format(stop) }}
+                                </option>
+                            {% endfor %}
+                        </select>
+                    </div>
+
+                    <button type="submit" class="passenger-submit-button">
+                        REQUEST SEAT <span>→</span>
+                    </button>
+
+                </form>
+
+                <p id="passengerFormMessage" class="passenger-form-message" aria-live="polite">
+                    Your request will be checked against the bench loading order.
+                </p>
+            </section>
+
+            <!-- SEAT ASSIGNMENT -->
+            <section class="passenger-assignment-panel">
+                <div class="passenger-section-heading">
+                    <div>
+                        <span class="passenger-section-label">YOUR REQUEST</span>
+                        <h2>Seat assignment</h2>
+                    </div>
+                    <span class="passenger-step-number">02</span>
+                </div>
+
+                <div id="assignmentEmpty" class="assignment-empty">
+                    <div class="assignment-empty-icon">—</div>
+                    <strong>No seat assigned yet</strong>
+                    <p>
+                        Submit your destination to see your seat request result here.
+                    </p>
+                </div>
+
+                <div id="assignmentResult" class="assignment-result" hidden>
+                    <div class="assignment-status" id="assignmentStatus">
+                        REQUEST ACCEPTED
+                    </div>
+
+                    <div class="assignment-name" id="assignedName">
+                        Passenger
+                    </div>
+
+                    <div class="assignment-details">
+                        <div>
+                            <span>DROP-OFF</span>
+                            <strong id="assignedStop">STOP 01</strong>
+                        </div>
+
+                        <div>
+                            <span>ASSIGNED BENCH</span>
+                            <strong id="assignedBench">LEFT BENCH</strong>
+                        </div>
+                    </div>
+
+                    <p id="assignmentDescription" class="assignment-description">
+                        Your seat request has been recorded.
+                    </p>
+                </div>
+            </section>
+
+        </div>
+
+        <!-- FOOTER -->
+        <footer class="passenger-footer">
+            <p>JEEPNEYPLANNER <span>·</span> PASSENGER PORTAL</p>
+            <span>Plan your stop. Travel with ease.</span>
+        </footer>
+
+    </main>
+</div>
+{% endblock %}
+
+{% block scripts %}
+<script src="{{ url_for('static', filename='js/passenger.js') }}"></script>
+{% endblock %}

@@ -1,0 +1,411 @@
+{% extends "base.html" %}
+
+{% block title %}Driver Dashboard | Jeepney Loading Planner{% endblock %}
+
+{% block content %}
+
+<main class="driver-page">
+
+    <!-- HEADER -->
+    <header class="driver-header">
+        <div class="driver-brand">
+            <div class="driver-brand-icon">J</div>
+            <div>
+                <h1>JEEPNEY<span>PLANNER</span></h1>
+                <p>STACK-BASED PASSENGER LOADING SYSTEM</p>
+            </div>
+        </div>
+
+        <div class="driver-header-right">
+            <div class="driver-account">
+                <span class="account-indicator"></span>
+                <div>
+                    <strong>{{ username }}</strong>
+                    <small>DRIVER ACCOUNT</small>
+                </div>
+            </div>
+
+            <a href="{{ url_for('logout') }}" class="logout-button">
+                Log Out
+            </a>
+        </div>
+    </header>
+
+    <!-- MAIN CONTENT -->
+    <div class="driver-container">
+
+        <!-- WELCOME -->
+        <section class="driver-welcome">
+            <div>
+                <span class="section-eyebrow">DRIVER CONTROL PANEL</span>
+                <h2>Passenger Loading Dashboard</h2>
+                <p>
+                    Manage passenger seating and monitor the next
+                    passengers scheduled to alight.
+                </p>
+            </div>
+
+            <div class="jeepney-status">
+                <span class="status-dot"></span>
+                LOADING MODE
+            </div>
+        </section>
+
+        <!-- SUMMARY CARDS -->
+        <section class="driver-summary">
+
+            <div class="summary-card">
+                <span class="summary-label">TOTAL PASSENGERS</span>
+                <strong id="totalPassengers">0</strong>
+                <small>Across both benches</small>
+            </div>
+
+            <div class="summary-card">
+                <span class="summary-label">LEFT BENCH</span>
+                <strong id="leftCount">0</strong>
+                <small>Passengers seated</small>
+            </div>
+
+            <div class="summary-card">
+                <span class="summary-label">RIGHT BENCH</span>
+                <strong id="rightCount">0</strong>
+                <small>Passengers seated</small>
+            </div>
+
+            <div class="summary-card">
+                <span class="summary-label">NEXT TO ALIGHT</span>
+                <strong id="nextAlight">None</strong>
+                <small>Earliest available passenger</small>
+            </div>
+
+        </section>
+
+        <!-- ROUTE SETUP -->
+        <section class="driver-panel">
+
+            <div class="panel-heading">
+                <div>
+                    <span class="section-eyebrow">TRIP SETUP</span>
+                    <h3>Choose Trip</h3>
+                </div>
+            </div>
+
+            <div class="driver-input-group" style="margin-bottom: 15px;">
+                <label>Trip Type</label>
+                <div>
+                    <label style="display: inline-block; margin-right: 22px; font-weight: 400;">
+                        <input type="radio" name="tripType" value="fixed" checked
+                               style="width: auto; height: auto; margin-right: 6px;">
+                        Fixed trip (ready-made route)
+                    </label>
+                    <label style="display: inline-block; font-weight: 400;">
+                        <input type="radio" name="tripType" value="custom"
+                               style="width: auto; height: auto; margin-right: 6px;">
+                        Custom trip (make your own)
+                    </label>
+                </div>
+            </div>
+
+            <div id="fixedTrip">
+                <div class="driver-input-group" style="margin-bottom: 15px;">
+                    <label for="presetSelect">Fixed Trip</label>
+                    <select id="presetSelect"></select>
+                </div>
+
+                <button type="button" class="add-passenger-button" id="usePreset">
+                    Use This Trip
+                </button>
+            </div>
+
+            <form id="routeForm" hidden>
+
+                <div class="driver-input-group" style="margin-bottom: 15px;">
+                    <label for="routeName">Route Name</label>
+                    <input type="text" id="routeName" maxlength="40" required>
+                </div>
+
+                <div class="driver-input-group" style="margin-bottom: 10px;">
+                    <label for="placeSearch">
+                        Search a place and add it as a stop (or click the map)
+                    </label>
+                    <div style="display: flex; gap: 10px;">
+                        <input type="text" id="placeSearch" maxlength="80"
+                               placeholder="e.g. PUP Sta. Mesa" autocomplete="off">
+                        <button type="button" class="add-passenger-button"
+                                id="placeSearchButton">Search</button>
+                    </div>
+                </div>
+
+                <div id="placeResults" style="margin-bottom: 10px;"></div>
+
+                <div id="customMap" class="en-route-map"></div>
+                <p id="customMapInfo" class="map-message">
+                    Add at least 2 stops. The road route appears automatically.
+                </p>
+
+                <div id="customStopList" style="margin-bottom: 15px;"></div>
+
+                <details style="margin-bottom: 15px;">
+                    <summary>Edit as text (name, latitude, longitude per line)</summary>
+                    <textarea
+                        id="routeStops"
+                        class="form-control"
+                        rows="6"
+                        spellcheck="false"
+                        style="margin-top: 10px;"
+                    ></textarea>
+                </details>
+
+                <div style="display: flex; gap: 10px; flex-wrap: wrap;">
+                    <button type="submit" class="add-passenger-button">
+                        Use Custom Trip
+                    </button>
+                    <button type="button" class="add-passenger-button"
+                            id="copyCurrent"
+                            style="background: #6c757d; border-color: #6c757d;">
+                        Copy current trip
+                    </button>
+                    <button type="button" class="add-passenger-button"
+                            id="clearStops"
+                            style="background: #6c757d; border-color: #6c757d;">
+                        Clear stops
+                    </button>
+                </div>
+
+            </form>
+
+            <div id="routeMessage" class="driver-message" role="status">
+                Choose a fixed trip, or build a custom one by searching places or clicking the map.
+            </div>
+
+        </section>
+
+        <!-- ROUTE INFORMATION -->
+        <section class="driver-panel route-panel">
+
+            <div class="panel-heading">
+                <div>
+                    <span class="section-eyebrow">FIXED JEEPNEY ROUTE</span>
+                    <h3>Route Stops</h3>
+                </div>
+
+                <span class="route-tag" id="routeTag">STOPS 01–08</span>
+            </div>
+
+            <div class="route-stops" id="routeStopsBox">
+
+                {% for stop in range(1, 9) %}
+                <div class="route-stop">
+                    <span class="stop-number">
+                        {{ "%02d"|format(stop) }}
+                    </span>
+                    <span>Stop {{ stop }}</span>
+                </div>
+
+                {% if stop != 8 %}
+                <div class="route-line"></div>
+                {% endif %}
+                {% endfor %}
+
+            </div>
+
+            <p class="route-note">
+                Lower stop numbers indicate earlier drop-off destinations.
+            </p>
+
+        </section>
+
+        <!-- EN-ROUTE MAP -->
+        <section class="driver-panel map-panel">
+
+            <div class="panel-heading">
+                <div>
+                    <span class="section-eyebrow">ROUTE MONITORING</span>
+                    <h3>En-Route Map</h3>
+                </div>
+
+                <span class="route-tag">LIVE ROUTE VIEW</span>
+            </div>
+
+            <div class="map-legend">
+                <div class="map-legend-item">
+                    <span class="map-marker-solid"></span>
+                    <span>Passenger boarding or alighting</span>
+                </div>
+
+                <div class="map-legend-item">
+                    <span class="map-marker-transparent"></span>
+                    <span>No passenger boarding or alighting</span>
+                </div>
+            </div>
+
+            <div
+                id="routeMap"
+                class="en-route-map"
+                aria-label="Jeepney route map"
+            ></div>
+
+            <p id="mapMessage" class="map-message" role="status">
+                Waiting for route information.
+            </p>
+
+        </section>
+
+        <!-- PASSENGER LOADING -->
+        <section class="driver-panel loading-panel">
+
+            <div class="panel-heading">
+                <div>
+                    <span class="section-eyebrow">PASSENGER MANAGEMENT</span>
+                    <h3>Passenger Check-In</h3>
+                </div>
+            </div>
+
+            <form id="passengerForm" class="passenger-form">
+
+                <div class="driver-input-group">
+                    <label for="passengerName">Passenger Name</label>
+                    <input
+                        type="text"
+                        id="passengerName"
+                        placeholder="Enter passenger name"
+                        required
+                        maxlength="40"
+                    >
+                </div>
+
+                <div class="driver-input-group">
+                    <label for="dropoffStop">Drop-off Stop</label>
+
+                    <select id="dropoffStop" required>
+                        <option value="" disabled selected>
+                            Select destination
+                        </option>
+
+                        {% for stop in range(1, 9) %}
+                        <option value="{{ stop }}">
+                            Stop {{ stop }}
+                        </option>
+                        {% endfor %}
+                    </select>
+                </div>
+
+                <button type="submit" class="add-passenger-button">
+                    <span>+</span> Add Passenger
+                </button>
+
+            </form>
+
+            <div id="driverMessage" class="driver-message" role="status">
+                Enter passenger information to begin loading.
+            </div>
+
+        </section>
+
+        <!-- BENCH STACKS -->
+        <section class="benches-section">
+
+            <div class="benches-heading">
+                <div>
+                    <span class="section-eyebrow">SEATING ARRANGEMENT</span>
+                    <h3>Passenger Bench Stacks</h3>
+                </div>
+
+                <p>TOP = Nearest the exit</p>
+            </div>
+
+            <div class="benches-grid">
+
+                <!-- LEFT BENCH -->
+                <article class="bench-card">
+
+                    <div class="bench-card-header">
+                        <div>
+                            <span class="bench-label">BENCH 01</span>
+                            <h4>Left Bench</h4>
+                        </div>
+
+                        <span class="bench-count" id="leftBenchCount">
+                            0 PASSENGERS
+                        </span>
+                    </div>
+
+                    <div class="bench-stack" id="leftBench">
+                        <div class="empty-bench">
+                            <span>EMPTY</span>
+                            <small>No passengers seated</small>
+                        </div>
+                    </div>
+
+                    <div class="next-passenger" id="leftNext">
+                        <span>NEXT TO ALIGHT</span>
+                        <strong>None</strong>
+                    </div>
+
+                    <button
+                        type="button"
+                        class="alight-button"
+                        id="leftAlight"
+                    >
+                        Alight Next Passenger
+                        <span>→</span>
+                    </button>
+
+                </article>
+
+                <!-- RIGHT BENCH -->
+                <article class="bench-card">
+
+                    <div class="bench-card-header">
+                        <div>
+                            <span class="bench-label">BENCH 02</span>
+                            <h4>Right Bench</h4>
+                        </div>
+
+                        <span class="bench-count" id="rightBenchCount">
+                            0 PASSENGERS
+                        </span>
+                    </div>
+
+                    <div class="bench-stack" id="rightBench">
+                        <div class="empty-bench">
+                            <span>EMPTY</span>
+                            <small>No passengers seated</small>
+                        </div>
+                    </div>
+
+                    <div class="next-passenger" id="rightNext">
+                        <span>NEXT TO ALIGHT</span>
+                        <strong>None</strong>
+                    </div>
+
+                    <button
+                        type="button"
+                        class="alight-button"
+                        id="rightAlight"
+                    >
+                        Alight Next Passenger
+                        <span>→</span>
+                    </button>
+
+                </article>
+
+            </div>
+
+        </section>
+
+        <!-- FOOTER -->
+        <footer class="driver-footer">
+            <p>STACK-BASED PASSENGER LOADING PLANNER</p>
+            <span>The journey is the destination.</span>
+        </footer>
+
+    </div>
+
+</main>
+
+{% endblock %}
+
+{% block scripts %}
+<script src="{{ url_for('static', filename='js/driver.js') }}"></script>
+{% endblock %}

@@ -1,0 +1,966 @@
+@import url('https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700;800&display=swap');
+
+/* =====================================================
+   JEEPNEY PLANNER THEME (loads after style.css)
+   Palette: ink navy, jeepney red, sun yellow, teal, blue
+===================================================== */
+
+:root {
+    --ink: #1b1f3b;
+    --ink-soft: #4a5072;
+    --cream: #fff8e7;
+    --paper: #ffffff;
+    --yellow: #ffc933;
+    --yellow-soft: #fff1bf;
+    --red: #e63946;
+    --teal: #12a594;
+    --teal-soft: #d4f3ec;
+    --blue: #2d6cdf;
+    --blue-soft: #dfe9ff;
+    --display: 'Barlow Condensed', 'Rajdhani', 'Arial Narrow', sans-serif;
+    --hard: 4px 4px 0 var(--ink);
+}
+
+body {
+    font-family: 'Inter', sans-serif;
+    color: var(--ink);
+}
+
+/* ---------- Page backgrounds ---------- */
+
+.driver-page,
+.passenger-page {
+    background-color: var(--cream);
+    background-image: radial-gradient(#ecdfb8 1.2px, transparent 1.2px);
+    background-size: 20px 20px;
+    color: var(--ink);
+}
+
+/* ---------- Headers with the jeepney stripe ---------- */
+
+.driver-header,
+.passenger-header {
+    position: relative;
+    min-height: 84px;
+    padding-bottom: 8px;
+    background: var(--ink);
+    border-bottom: none;
+}
+
+.driver-header::after,
+.passenger-header::after {
+    content: "";
+    position: absolute;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    height: 8px;
+    background: repeating-linear-gradient(
+        90deg,
+        var(--yellow) 0 36px,
+        var(--red) 36px 72px,
+        var(--blue) 72px 108px,
+        var(--teal) 108px 144px
+    );
+}
+
+.driver-brand-icon,
+.passenger-brand-mark {
+    background: var(--yellow);
+    border: 2px solid #fff;
+    border-radius: 10px;
+    color: var(--ink);
+    font-family: var(--display);
+    font-weight: 800;
+    box-shadow: 3px 3px 0 var(--red);
+}
+
+.driver-brand h1,
+.passenger-brand strong {
+    font-family: var(--display);
+    font-size: 26px;
+    font-weight: 800;
+    letter-spacing: 1.5px;
+    color: #fff;
+}
+
+.driver-brand h1 span {
+    color: var(--yellow);
+}
+
+.driver-brand p,
+.passenger-brand small {
+    color: #b8bddb;
+    font-size: 10px;
+}
+
+.driver-account strong,
+.passenger-account {
+    color: #fff;
+    font-size: 14px;
+}
+
+.driver-account small {
+    color: #b8bddb;
+    font-size: 10px;
+}
+
+.account-indicator {
+    background: #3ddc97;
+    box-shadow: 0 0 0 3px rgba(61, 220, 151, 0.25);
+}
+
+.logout-button,
+.passenger-logout {
+    padding: 10px 16px;
+    background: var(--red);
+    border: 2px solid #fff;
+    border-radius: 8px;
+    color: #fff;
+    font-size: 12px;
+    font-weight: 700;
+}
+
+.logout-button:hover,
+.passenger-logout:hover {
+    background: #fff;
+    border-color: #fff;
+    color: var(--red);
+}
+
+/* ---------- Welcome section with the jeepney ---------- */
+
+.driver-welcome,
+.passenger-welcome {
+    position: relative;
+    min-height: 150px;
+    padding-right: 270px;
+    align-items: center;
+}
+
+.driver-welcome::after,
+.passenger-welcome::after {
+    content: "";
+    position: absolute;
+    right: 0;
+    bottom: -6px;
+    width: 250px;
+    height: 115px;
+    background: url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20viewBox%3D%220%200%20240%20110%22%3E%3Crect%20x%3D%2222%22%20y%3D%2214%22%20width%3D%22146%22%20height%3D%229%22%20rx%3D%223%22%20fill%3D%22%231b1f3b%22/%3E%3Crect%20x%3D%2230%22%20y%3D%228%22%20width%3D%2226%22%20height%3D%228%22%20rx%3D%222%22%20fill%3D%22%2312a594%22/%3E%3Crect%20x%3D%2264%22%20y%3D%226%22%20width%3D%2234%22%20height%3D%2210%22%20rx%3D%222%22%20fill%3D%22%232d6cdf%22/%3E%3Crect%20x%3D%2210%22%20y%3D%2222%22%20width%3D%22172%22%20height%3D%2258%22%20rx%3D%2212%22%20fill%3D%22%23e63946%22/%3E%3Cpath%20d%3D%22M176%2046h30q18%202%2022%2014v20H176z%22%20fill%3D%22%23e63946%22/%3E%3Crect%20x%3D%2220%22%20y%3D%2231%22%20width%3D%2230%22%20height%3D%2221%22%20rx%3D%224%22%20fill%3D%22%23bfe9ff%22/%3E%3Crect%20x%3D%2256%22%20y%3D%2231%22%20width%3D%2230%22%20height%3D%2221%22%20rx%3D%224%22%20fill%3D%22%23bfe9ff%22/%3E%3Crect%20x%3D%2292%22%20y%3D%2231%22%20width%3D%2230%22%20height%3D%2221%22%20rx%3D%224%22%20fill%3D%22%23bfe9ff%22/%3E%3Crect%20x%3D%22128%22%20y%3D%2231%22%20width%3D%2230%22%20height%3D%2221%22%20rx%3D%224%22%20fill%3D%22%23bfe9ff%22/%3E%3Cpath%20d%3D%22M184%2048h20q10%202%2013%2010h-33z%22%20fill%3D%22%23bfe9ff%22/%3E%3Crect%20x%3D%2210%22%20y%3D%2260%22%20width%3D%22218%22%20height%3D%227%22%20fill%3D%22%23ffc933%22/%3E%3Crect%20x%3D%2210%22%20y%3D%2269%22%20width%3D%22218%22%20height%3D%223%22%20fill%3D%22%23fff%22/%3E%3Crect%20x%3D%226%22%20y%3D%2278%22%20width%3D%22226%22%20height%3D%227%22%20rx%3D%223%22%20fill%3D%22%231b1f3b%22/%3E%3Ccircle%20cx%3D%22229%22%20cy%3D%2264%22%20r%3D%224%22%20fill%3D%22%23fff4b8%22%20stroke%3D%22%231b1f3b%22%20stroke-width%3D%221.5%22/%3E%3Ccircle%20cx%3D%2252%22%20cy%3D%2288%22%20r%3D%2216%22%20fill%3D%22%231b1f3b%22/%3E%3Ccircle%20cx%3D%2252%22%20cy%3D%2288%22%20r%3D%227%22%20fill%3D%22%23d9dcef%22/%3E%3Ccircle%20cx%3D%22192%22%20cy%3D%2288%22%20r%3D%2216%22%20fill%3D%22%231b1f3b%22/%3E%3Ccircle%20cx%3D%22192%22%20cy%3D%2288%22%20r%3D%227%22%20fill%3D%22%23d9dcef%22/%3E%3C/svg%3E") no-repeat center / contain;
+    filter: drop-shadow(3px 4px 0 rgba(27, 31, 59, 0.18));
+}
+
+.jeepney-status,
+.trip-status-pill {
+    position: absolute;
+    top: 0;
+    right: 0;
+    padding: 9px 14px;
+    background: var(--teal);
+    border: 2px solid var(--ink);
+    border-radius: 999px;
+    color: #fff;
+    font-size: 11px;
+    font-weight: 600;
+    box-shadow: 3px 3px 0 var(--ink);
+}
+
+.status-dot {
+    background: #fff;
+}
+
+.trip-status-pill span {
+    background: var(--yellow);
+}
+
+.section-eyebrow,
+.passenger-eyebrow,
+.passenger-section-label {
+    display: inline-block;
+    margin-bottom: 10px;
+    padding: 5px 11px;
+    background: var(--yellow);
+    border: 2px solid var(--ink);
+    border-radius: 999px;
+    color: var(--ink);
+    font-size: 11px;
+    font-weight: 600;
+    letter-spacing: 1.2px;
+}
+
+.driver-welcome h2,
+.passenger-welcome h1 {
+    font-family: var(--display);
+    font-size: 54px;
+    font-weight: 800;
+    line-height: 1;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+    color: var(--ink);
+}
+
+.passenger-welcome h1 span {
+    color: var(--ink);
+    background: linear-gradient(transparent 62%, var(--yellow) 62%);
+}
+
+.driver-welcome p,
+.passenger-welcome p {
+    max-width: 520px;
+    margin-top: 12px;
+    color: var(--ink-soft);
+    font-size: 15px;
+}
+
+/* ---------- Cards and panels ---------- */
+
+.summary-card,
+.driver-panel,
+.bench-card,
+.passenger-route-panel,
+.passenger-request-panel,
+.passenger-assignment-panel {
+    background: var(--paper);
+    border: 2px solid var(--ink);
+    border-radius: 16px;
+    box-shadow: var(--hard);
+}
+
+.panel-heading h3,
+.benches-heading h3,
+.passenger-section-heading h2 {
+    font-family: var(--display);
+    font-size: 30px;
+    font-weight: 800;
+    letter-spacing: 0.5px;
+    text-transform: uppercase;
+    color: var(--ink);
+}
+
+.route-tag,
+.passenger-route-tag,
+.passenger-step-number {
+    padding: 7px 12px;
+    background: var(--blue-soft);
+    border: 2px solid var(--ink);
+    border-radius: 8px;
+    color: var(--ink);
+    font-size: 11px;
+    font-weight: 600;
+}
+
+/* ---------- Summary cards ---------- */
+
+.driver-summary {
+    gap: 18px;
+    margin-bottom: 26px;
+}
+
+.summary-card {
+    padding: 20px 20px 18px;
+    border-top: 10px solid var(--blue);
+}
+
+.summary-card:nth-child(2) { border-top-color: var(--yellow); }
+.summary-card:nth-child(3) { border-top-color: var(--red); }
+.summary-card:nth-child(4) { border-top-color: var(--teal); }
+
+.summary-label {
+    color: var(--ink-soft);
+    font-size: 11px;
+    font-weight: 600;
+    letter-spacing: 1px;
+}
+
+.summary-card strong {
+    margin-top: 8px;
+    font-family: var(--display);
+    font-size: 46px;
+    font-weight: 800;
+    line-height: 1.05;
+    color: var(--ink);
+    overflow-wrap: anywhere;
+}
+
+.summary-card small {
+    color: var(--ink-soft);
+    font-size: 12px;
+}
+
+/* ---------- Route stops: a road with stops ---------- */
+
+.route-stops,
+.passenger-route-stops {
+    align-items: flex-start;
+    padding: 12px 4px 8px;
+}
+
+.route-stop,
+.passenger-route-stop {
+    min-width: 70px;
+    max-width: 100px;
+    text-align: center;
+    color: var(--ink);
+    font-family: 'Inter', sans-serif;
+    font-size: 12px;
+    font-weight: 600;
+    overflow-wrap: anywhere;
+}
+
+.stop-number,
+.passenger-stop-number {
+    width: 42px;
+    height: 42px;
+    background: var(--yellow);
+    border: 2px solid var(--ink);
+    border-radius: 50%;
+    color: var(--ink);
+    font-family: var(--display);
+    font-size: 19px;
+    font-weight: 800;
+    box-shadow: 2px 2px 0 var(--ink);
+}
+
+.route-stop:first-child .stop-number,
+.passenger-route-stop:first-child .passenger-stop-number {
+    background: var(--teal);
+    color: #fff;
+}
+
+.route-stop:last-child .stop-number,
+.passenger-route-stop:last-child .passenger-stop-number {
+    background: var(--red);
+    color: #fff;
+}
+
+.route-line,
+.passenger-route-line {
+    height: 4px;
+    margin-top: 19px;
+    margin-bottom: 0;
+    background: repeating-linear-gradient(90deg, var(--ink) 0 9px, transparent 9px 16px);
+}
+
+.route-note,
+.passenger-route-note,
+.map-message {
+    color: var(--ink-soft);
+    font-size: 13px;
+}
+
+/* ---------- Forms ---------- */
+
+.driver-input-group label,
+.passenger-field label {
+    color: var(--ink);
+    font-size: 13px;
+    font-weight: 700;
+}
+
+.passenger-field label {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 11px;
+    letter-spacing: 0.6px;
+}
+
+.driver-input-group input,
+.driver-input-group select,
+.passenger-field input,
+.passenger-field select,
+.driver-input-group textarea {
+    height: 48px;
+    padding: 0 14px;
+    background: #fff;
+    border: 2px solid var(--ink);
+    border-radius: 10px;
+    color: var(--ink);
+    font-size: 14px;
+}
+
+.driver-input-group input:focus,
+.driver-input-group select:focus,
+.passenger-field input:focus,
+.passenger-field select:focus {
+    border-color: var(--ink);
+    box-shadow: 0 0 0 4px var(--yellow);
+}
+
+.driver-input-group input[type="radio"] {
+    accent-color: var(--red);
+}
+
+.passenger-form {
+    gap: 16px;
+}
+
+/* ---------- Buttons ---------- */
+
+.add-passenger-button,
+.passenger-submit-button,
+.login-button {
+    min-height: 48px;
+    background: var(--yellow);
+    border: 2px solid var(--ink);
+    border-radius: 10px;
+    color: var(--ink);
+    font-size: 14px;
+    font-weight: 800;
+    letter-spacing: 0.3px;
+    box-shadow: 3px 3px 0 var(--ink);
+    transition: transform 0.12s, box-shadow 0.12s, background 0.12s;
+}
+
+.add-passenger-button:hover,
+.passenger-submit-button:hover,
+.login-button:hover {
+    background: #ffd65c;
+    border-color: var(--ink);
+    color: var(--ink);
+    transform: translate(-1px, -1px);
+    box-shadow: 5px 5px 0 var(--ink);
+}
+
+.add-passenger-button:active,
+.passenger-submit-button:active,
+.login-button:active {
+    transform: translate(2px, 2px);
+    box-shadow: 1px 1px 0 var(--ink);
+}
+
+.add-passenger-button:disabled {
+    opacity: 0.5;
+    cursor: not-allowed;
+    transform: none;
+    box-shadow: 3px 3px 0 var(--ink);
+}
+
+/* ---------- Messages ---------- */
+
+.driver-message,
+.passenger-form-message {
+    padding: 13px 16px;
+    background: var(--blue-soft);
+    border: 2px solid var(--ink);
+    border-left-width: 8px;
+    border-radius: 10px;
+    color: var(--ink);
+    font-size: 13px;
+    line-height: 1.6;
+}
+
+.driver-message.success,
+.passenger-form-message.success {
+    background: var(--teal-soft);
+    border-color: var(--ink);
+    border-left-color: var(--teal);
+    color: #0b4a40;
+}
+
+.driver-message.error,
+.passenger-form-message.error {
+    background: #ffe1e3;
+    border-color: var(--ink);
+    border-left-color: var(--red);
+    color: #7a1019;
+}
+
+.passenger-form-message {
+    margin-top: 16px;
+}
+
+/* ---------- Map ---------- */
+
+.en-route-map {
+    border: 2px solid var(--ink);
+    border-radius: 12px;
+}
+
+.map-legend-item {
+    color: var(--ink);
+    font-size: 13px;
+    font-weight: 500;
+}
+
+/* ---------- Benches: wooden seats with an exit door ---------- */
+
+.benches-heading p {
+    padding: 6px 12px;
+    background: var(--teal-soft);
+    border: 2px solid var(--ink);
+    border-radius: 8px;
+    color: var(--ink);
+    font-size: 11px;
+    font-weight: 600;
+}
+
+.bench-card-header {
+    border-bottom: 2px dashed var(--ink);
+}
+
+.bench-label {
+    color: var(--red);
+    font-size: 11px;
+    font-weight: 600;
+}
+
+.bench-card-header h4 {
+    font-family: var(--display);
+    font-size: 30px;
+    font-weight: 800;
+    text-transform: uppercase;
+    color: var(--ink);
+}
+
+.bench-count {
+    padding: 5px 10px;
+    background: var(--yellow-soft);
+    border: 2px solid var(--ink);
+    border-radius: 8px;
+    color: var(--ink);
+    font-size: 11px;
+    font-weight: 600;
+}
+
+.bench-stack {
+    position: relative;
+    gap: 9px;
+    padding: 14px;
+    background:
+        repeating-linear-gradient(0deg, rgba(27, 31, 59, 0.05) 0 2px, transparent 2px 22px),
+        #f4e2b8;
+    border: 2px solid var(--ink);
+    border-radius: 12px;
+}
+
+.bench-stack::before {
+    content: "▲ REAR DOOR · EXIT";
+    align-self: center;
+    margin-bottom: 4px;
+    padding: 4px 12px;
+    background: var(--ink);
+    border-radius: 6px;
+    color: var(--yellow);
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 10px;
+    font-weight: 500;
+    letter-spacing: 1.2px;
+}
+
+.empty-bench {
+    color: var(--ink-soft);
+    font-size: 13px;
+    font-weight: 600;
+}
+
+.empty-bench small {
+    font-size: 12px;
+}
+
+.bench-passenger,
+.bench-passenger.lower-passenger,
+.bench-passenger.bottom-passenger {
+    padding: 12px 14px;
+    background: #fff;
+    border: 2px solid var(--ink);
+    border-radius: 10px;
+    color: var(--ink);
+    box-shadow: 2px 2px 0 var(--ink);
+}
+
+.bench-passenger.top-passenger {
+    background: var(--teal-soft);
+    border-color: var(--ink);
+    color: var(--ink);
+    box-shadow: 3px 3px 0 var(--teal);
+}
+
+.passenger-position {
+    min-width: 66px;
+    padding: 6px 8px;
+    background: var(--yellow-soft);
+    border: 2px solid var(--ink);
+    border-radius: 6px;
+    color: var(--ink);
+    font-size: 10px;
+    font-weight: 600;
+}
+
+.top-passenger .passenger-position {
+    background: var(--teal);
+    color: #fff;
+}
+
+.passenger-details strong {
+    font-size: 15px;
+    font-weight: 700;
+}
+
+.passenger-details span {
+    font-size: 11px;
+    color: var(--ink-soft);
+}
+
+.next-passenger {
+    background: var(--blue-soft);
+    border: 2px solid var(--ink);
+    border-radius: 10px;
+    color: var(--ink);
+}
+
+.next-passenger span {
+    font-size: 10px;
+    font-weight: 600;
+    color: var(--ink-soft);
+}
+
+.next-passenger strong {
+    font-size: 14px;
+}
+
+.alight-button {
+    min-height: 48px;
+    background: var(--red);
+    border: 2px solid var(--ink);
+    border-radius: 10px;
+    color: #fff;
+    font-size: 14px;
+    font-weight: 800;
+    box-shadow: 3px 3px 0 var(--ink);
+    transition: transform 0.12s, box-shadow 0.12s;
+}
+
+.alight-button:hover {
+    background: #f04b57;
+    border-color: var(--ink);
+    transform: translate(-1px, -1px);
+    box-shadow: 5px 5px 0 var(--ink);
+}
+
+.alight-button:active {
+    transform: translate(2px, 2px);
+    box-shadow: 1px 1px 0 var(--ink);
+}
+
+/* ---------- Passenger: seat assignment ---------- */
+
+.assignment-empty-icon {
+    width: 52px;
+    height: 52px;
+    background: var(--yellow-soft);
+    border: 2px dashed var(--ink);
+    color: var(--ink);
+}
+
+.assignment-empty strong {
+    font-family: var(--display);
+    font-size: 22px;
+    font-weight: 800;
+    text-transform: uppercase;
+    color: var(--ink);
+}
+
+.assignment-empty p {
+    color: var(--ink-soft);
+    font-size: 13px;
+}
+
+.assignment-empty,
+.assignment-result {
+    background: var(--cream);
+    border: 2px dashed var(--ink);
+    border-radius: 12px;
+}
+
+.assignment-result {
+    border-style: solid;
+    padding: 20px;
+}
+
+.assignment-status {
+    display: inline-block;
+    padding: 5px 10px;
+    background: #fff;
+    border: 2px solid var(--ink);
+    border-radius: 6px;
+    font-size: 11px;
+    font-weight: 600;
+    /* The script sets pale inline colors that are hard to read, so darken them */
+    color: #0b6b4f !important;
+}
+
+.assignment-status[style*="d7a3a3"] {
+    color: #a4161a !important;
+}
+
+.assignment-name {
+    font-family: var(--display);
+    font-size: 36px;
+    font-weight: 800;
+    color: var(--ink);
+}
+
+.assignment-details {
+    border-color: var(--ink);
+    border-top-style: dashed;
+    border-bottom-style: dashed;
+    border-width: 2px 0;
+    background: transparent;
+}
+
+.assignment-details span {
+    color: var(--ink-soft);
+    font-size: 10px;
+    font-weight: 600;
+}
+
+.assignment-details strong {
+    font-family: var(--display);
+    font-size: 22px;
+    font-weight: 800;
+}
+
+.assignment-description {
+    color: var(--ink-soft);
+    font-size: 13px;
+}
+
+.passenger-info-panel {
+    background: var(--yellow-soft);
+    border: 2px solid var(--ink);
+    border-radius: 12px;
+}
+
+/* ---------- Footers ---------- */
+
+.driver-footer,
+.passenger-footer {
+    margin-top: 10px;
+    border-top: 2px dashed var(--ink);
+}
+
+.driver-footer p,
+.passenger-footer p {
+    color: var(--ink);
+    font-size: 11px;
+    font-weight: 600;
+}
+
+.driver-footer span,
+.passenger-footer > span {
+    color: var(--ink-soft);
+    font-size: 13px;
+    font-style: italic;
+}
+
+/* =====================================================
+   LOGIN PAGE
+===================================================== */
+
+.login-page {
+    position: relative;
+    background:
+        radial-gradient(circle at 15% 20%, rgba(255, 201, 51, 0.18) 0 14%, transparent 15%),
+        radial-gradient(circle at 88% 80%, rgba(230, 57, 70, 0.20) 0 16%, transparent 17%),
+        var(--ink);
+}
+
+.login-card {
+    position: relative;
+    margin-top: 80px;
+    background: var(--cream);
+    border: 3px solid #fff;
+    border-radius: 18px;
+    box-shadow: 8px 8px 0 var(--yellow);
+}
+
+.login-card::before {
+    content: "";
+    position: absolute;
+    top: -92px;
+    right: 18px;
+    width: 220px;
+    height: 100px;
+    background: url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20viewBox%3D%220%200%20240%20110%22%3E%3Crect%20x%3D%2222%22%20y%3D%2214%22%20width%3D%22146%22%20height%3D%229%22%20rx%3D%223%22%20fill%3D%22%231b1f3b%22/%3E%3Crect%20x%3D%2230%22%20y%3D%228%22%20width%3D%2226%22%20height%3D%228%22%20rx%3D%222%22%20fill%3D%22%2312a594%22/%3E%3Crect%20x%3D%2264%22%20y%3D%226%22%20width%3D%2234%22%20height%3D%2210%22%20rx%3D%222%22%20fill%3D%22%232d6cdf%22/%3E%3Crect%20x%3D%2210%22%20y%3D%2222%22%20width%3D%22172%22%20height%3D%2258%22%20rx%3D%2212%22%20fill%3D%22%23e63946%22/%3E%3Cpath%20d%3D%22M176%2046h30q18%202%2022%2014v20H176z%22%20fill%3D%22%23e63946%22/%3E%3Crect%20x%3D%2220%22%20y%3D%2231%22%20width%3D%2230%22%20height%3D%2221%22%20rx%3D%224%22%20fill%3D%22%23bfe9ff%22/%3E%3Crect%20x%3D%2256%22%20y%3D%2231%22%20width%3D%2230%22%20height%3D%2221%22%20rx%3D%224%22%20fill%3D%22%23bfe9ff%22/%3E%3Crect%20x%3D%2292%22%20y%3D%2231%22%20width%3D%2230%22%20height%3D%2221%22%20rx%3D%224%22%20fill%3D%22%23bfe9ff%22/%3E%3Crect%20x%3D%22128%22%20y%3D%2231%22%20width%3D%2230%22%20height%3D%2221%22%20rx%3D%224%22%20fill%3D%22%23bfe9ff%22/%3E%3Cpath%20d%3D%22M184%2048h20q10%202%2013%2010h-33z%22%20fill%3D%22%23bfe9ff%22/%3E%3Crect%20x%3D%2210%22%20y%3D%2260%22%20width%3D%22218%22%20height%3D%227%22%20fill%3D%22%23ffc933%22/%3E%3Crect%20x%3D%2210%22%20y%3D%2269%22%20width%3D%22218%22%20height%3D%223%22%20fill%3D%22%23fff%22/%3E%3Crect%20x%3D%226%22%20y%3D%2278%22%20width%3D%22226%22%20height%3D%227%22%20rx%3D%223%22%20fill%3D%22%231b1f3b%22/%3E%3Ccircle%20cx%3D%22229%22%20cy%3D%2264%22%20r%3D%224%22%20fill%3D%22%23fff4b8%22%20stroke%3D%22%231b1f3b%22%20stroke-width%3D%221.5%22/%3E%3Ccircle%20cx%3D%2252%22%20cy%3D%2288%22%20r%3D%2216%22%20fill%3D%22%231b1f3b%22/%3E%3Ccircle%20cx%3D%2252%22%20cy%3D%2288%22%20r%3D%227%22%20fill%3D%22%23d9dcef%22/%3E%3Ccircle%20cx%3D%22192%22%20cy%3D%2288%22%20r%3D%2216%22%20fill%3D%22%231b1f3b%22/%3E%3Ccircle%20cx%3D%22192%22%20cy%3D%2288%22%20r%3D%227%22%20fill%3D%22%23d9dcef%22/%3E%3C/svg%3E") no-repeat center / contain;
+}
+
+.brand-icon {
+    background: var(--yellow);
+    border: 2px solid var(--ink);
+    color: var(--ink);
+    font-family: var(--display);
+    font-weight: 800;
+    box-shadow: 3px 3px 0 var(--red);
+}
+
+.login-brand h1 {
+    font-family: var(--display);
+    font-size: 36px;
+    font-weight: 800;
+    color: var(--ink);
+}
+
+.login-brand h1 span {
+    color: var(--red);
+}
+
+.login-brand p {
+    color: var(--ink-soft);
+    font-size: 10px;
+}
+
+.login-heading h2 {
+    font-family: var(--display);
+    font-size: 32px;
+    font-weight: 800;
+    text-transform: uppercase;
+    color: var(--ink);
+}
+
+.login-heading p {
+    color: var(--ink-soft);
+    font-size: 14px;
+}
+
+.form-group label {
+    color: var(--ink);
+    font-size: 14px;
+}
+
+.form-group input,
+.form-group select {
+    height: 50px;
+    background: #fff;
+    border: 2px solid var(--ink);
+    border-radius: 10px;
+    color: var(--ink);
+    font-size: 15px;
+}
+
+.form-group input::placeholder {
+    color: #8a8fae;
+}
+
+.form-group input:focus,
+.form-group select:focus {
+    border-color: var(--ink);
+    box-shadow: 0 0 0 4px var(--yellow);
+}
+
+.form-group select:invalid {
+    color: #8a8fae;
+}
+
+.password-toggle {
+    color: var(--blue);
+    font-size: 11px;
+    font-weight: 600;
+}
+
+.password-toggle:hover {
+    color: var(--ink);
+}
+
+.login-button {
+    min-height: 52px;
+    font-size: 16px;
+}
+
+.login-footer {
+    border-top: 2px dashed var(--ink);
+}
+
+.login-footer p {
+    color: var(--ink);
+    font-size: 13px;
+}
+
+.login-footer span {
+    color: var(--ink-soft);
+    font-size: 12px;
+}
+
+.page-footer {
+    color: #b8bddb;
+    font-size: 10px;
+}
+
+/* =====================================================
+   RESPONSIVE
+===================================================== */
+
+@media (max-width: 900px) {
+    .driver-welcome,
+    .passenger-welcome {
+        min-height: 0;
+        padding-right: 0;
+        padding-bottom: 110px;
+        align-items: flex-start;
+    }
+
+    .driver-welcome::after,
+    .passenger-welcome::after {
+        right: auto;
+        left: 0;
+        bottom: 0;
+        width: 190px;
+        height: 88px;
+    }
+
+    .jeepney-status,
+    .trip-status-pill {
+        position: static;
+    }
+
+    .driver-welcome h2,
+    .passenger-welcome h1 {
+        font-size: 42px;
+    }
+}
+
+@media (max-width: 650px) {
+    .driver-brand h1,
+    .passenger-brand strong {
+        font-size: 21px;
+    }
+
+    .summary-card strong {
+        font-size: 38px;
+    }
+
+    .panel-heading h3,
+    .benches-heading h3,
+    .passenger-section-heading h2 {
+        font-size: 25px;
+    }
+
+    .login-card {
+        margin-top: 70px;
+    }
+
+    .login-card::before {
+        width: 170px;
+        height: 78px;
+        top: -72px;
+    }
+
+    .summary-card,
+    .driver-panel,
+    .bench-card,
+    .passenger-route-panel,
+    .passenger-request-panel,
+    .passenger-assignment-panel {
+        box-shadow: 3px 3px 0 var(--ink);
+    }
+}
+
+/* ---------- Small fixes ---------- */
+
+/* The "no seat yet" box must disappear once a result is shown */
+.assignment-empty[hidden] {
+    display: none;
+}
+
+.logout-button,
+.passenger-logout {
+    white-space: nowrap;
+}
