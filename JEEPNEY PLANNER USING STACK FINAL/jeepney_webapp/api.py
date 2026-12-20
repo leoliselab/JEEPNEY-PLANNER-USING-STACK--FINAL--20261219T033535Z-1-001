@@ -27,11 +27,12 @@ PRESET_ROUTES = [
     },
     {
         "id": "QUIAPO to PUP STA. MESA",
-        "name": "QUIAPO to PUP STA. MESA (LRT) (4 stops)",
+        "name": "QUIAPO to PUP STA. MESA (LRT) ",
         "stops": [
             {"stop": 1, "name": "Recto", "lat": 14.6034893, "lng": 120.9650959},
             {"stop": 2, "name": "Legarda", "lat": 14.6008699, "lng": 120.9741109},
             {"stop": 3, "name": "Pureza", "lat": 14.6018198, "lng": 121.0027314},
+            {"stop": 4, "name": "V. Mapa (SM)", "lat": 14.6044, "lng": 121.0188}
         ],
     },
 ]
