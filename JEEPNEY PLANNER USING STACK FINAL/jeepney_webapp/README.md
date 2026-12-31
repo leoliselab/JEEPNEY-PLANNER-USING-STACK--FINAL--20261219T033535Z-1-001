@@ -12,7 +12,7 @@ Open the link in any browser, on a computer or a phone. Sign in with any usernam
  
 ## Presentation Materials
 
-- Paper Documentation PDF Format: https://drive.google.com/file/d/1H806Pc0eiRnbr0FvRtTamZxZqRdmbIxl/view?usp=sharing
+- Paper Documentation PDF Format: [https://drive.google.com/file/d/1H806Pc0eiRnbr0FvRtTamZxZqRdmbIxl/view?usp=sharing](https://drive.google.com/file/d/1sKZuSGZ5IC_NkvI8dgAdE280kmP0CBaO/view?usp=drive_link)
 - PPT presentation (Canva): https://canva.link/9l6k12j6jzuj788
 - Recorded presentation (Google Drive): https://drive.google.com/file/d/1RQ16ocbyRnViboHnxH2tkT52tnpCFGQE/view
  
