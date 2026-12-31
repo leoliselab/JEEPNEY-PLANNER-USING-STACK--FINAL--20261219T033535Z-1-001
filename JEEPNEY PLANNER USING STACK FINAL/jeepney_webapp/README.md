@@ -11,7 +11,8 @@ Our website is published online: **<https://jeepney-planner-using-stack-final.on
 Open the link in any browser, on a computer or a phone. Sign in with any username and password, and choose Driver or Passenger. To try both views together, open the link in two windows and use a private (incognito) window for the second one. The sections below are for running the project on your own computer.
  
 ## Presentation Materials
- 
+
+- Paper Documentation PDF Format: https://drive.google.com/file/d/1H806Pc0eiRnbr0FvRtTamZxZqRdmbIxl/view?usp=sharing
 - PPT presentation (Canva): https://canva.link/9l6k12j6jzuj788
 - Recorded presentation (Google Drive): https://drive.google.com/file/d/1RQ16ocbyRnViboHnxH2tkT52tnpCFGQE/view
  
